@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-16T07:30:39.444Z",
-  "generatedAtSlovenia": "2026-12-16 08:30:39",
+  "generatedAt": "2026-12-16T13:48:46.487Z",
+  "generatedAtSlovenia": "2026-12-16 14:48:46",
   "timeZone": "Europe/Ljubljana",
   "analysisCycle": {
-    "id": "2026-12-16T07:30:09.000Z",
-    "timestampUtc": "2026-12-16T07:30:09.000Z",
-    "timestampSlovenia": "2026-12-16T08:30:09+01:00",
+    "id": "2026-12-16T13:48:07.000Z",
+    "timestampUtc": "2026-12-16T13:48:07.000Z",
+    "timestampSlovenia": "2026-12-16T14:48:07+01:00",
     "timeZone": "Europe/Ljubljana"
   },
-  "sourceReportGeneratedAt": "2026-12-16T07:30:09.000Z",
-  "sourceReportAgeSeconds": 30,
+  "sourceReportGeneratedAt": "2026-12-16T13:48:07.000Z",
+  "sourceReportAgeSeconds": 39,
   "refreshTarget": "5 minutes; GitHub Actions schedule can be delayed",
   "mode": "PAPER_RESEARCH_ONLY",
   "markets": {
@@ -18,12 +18,23 @@
       "label": "EUR/USD",
       "decision": "NO APPROVED TRADE",
       "status": "REJECTED_OR_UNVERIFIED",
-      "candidate": "BUY",
+      "candidate": "SELL",
       "candidateStatus": "DIRECTIONAL_RESEARCH_ONLY_NOT_APPROVED",
       "signalGrade": "B",
       "signalGradeMeaning": "Directional research candidate only; one or more approval gates failed",
-      "candidatePlan": null,
-      "m5Atr14": 0.000270714285714267,
+      "candidatePlan": {
+        "status": "INDICATIVE_LIVE_QUOTE_PLAN_TRIGGER_NOT_CONFIRMED",
+        "entry": 1.07107,
+        "signalReferenceEntry": 1.0707,
+        "entryReference": "BID (validated executable-side quote)",
+        "stopLoss": 1.0711,
+        "takeProfit": 1.0699,
+        "riskReward": "1:37.13",
+        "riskRewardValue": 37.12658227845646,
+        "entryTriggerConfirmed": false,
+        "stopMethod": "MARKET_STRUCTURE"
+      },
+      "m5Atr14": 0.00042999999999997803,
       "marketDataQuality": {
         "market": "EURUSD",
         "volume": {
@@ -40,17 +51,17 @@
           "quoteSource": "Biquote live bid/ask",
           "candleSource": "Twelve Data EUR/USD",
           "sourceLabelsDiffer": true,
-          "quoteMidpoint": 1.073885,
-          "latestClosedCandleClose": 1.07429,
-          "difference": -0.0004049999999999887,
-          "differenceAtr": 1.496,
+          "quoteMidpoint": 1.0710950000000001,
+          "latestClosedCandleClose": 1.0707,
+          "difference": 0.00039500000000014523,
+          "differenceAtr": 0.9186,
           "diagnosticOnly": true,
           "note": "Compare venue/source labels and price basis. Existing executable-side entry-drift and quote validation gates remain authoritative."
         }
       },
-      "score": "55/100 candidate strength · 100% evidence coverage",
+      "score": "75/100 candidate strength · 100% evidence coverage",
       "candidateStrength": {
-        "score": 55,
+        "score": 75,
         "maxScore": 100,
         "evidenceCoveragePct": 100,
         "label": "Candidate strength",
@@ -73,22 +84,22 @@
       "riskReward": null,
       "quote": {
         "market": "EURUSD",
-        "bid": 1.07373,
-        "ask": 1.07378,
-        "timestamp": 1797406239000,
-        "receivedAt": 1797406240171,
+        "bid": 1.07103,
+        "ask": 1.07108,
+        "timestamp": 1797428926000,
+        "receivedAt": 1797428927114,
         "timestampQuality": "PROVIDER_TIMESTAMP",
         "source": "Biquote live bid/ask",
         "venue": "ScoreCM.com",
         "tradeable": true,
-        "ageMs": 1455,
-        "receiveAgeMs": 284,
+        "ageMs": 1178,
+        "receiveAgeMs": 64,
         "validated": true,
-        "snapshotId": "EURUSD|1797406239000|1797406240171|1.07373|1.07378|Biquote live bid/ask|ScoreCM.com"
+        "snapshotId": "EURUSD|1797428926000|1797428927114|1.07103|1.07108|Biquote live bid/ask|ScoreCM.com"
       },
       "quantDesk": {
         "schemaVersion": 1,
-        "generatedAt": "2026-12-16T07:30:29.397Z",
+        "generatedAt": "2026-12-16T13:48:28.133Z",
         "market": "EURUSD",
         "mode": "PAPER_RESEARCH_ONLY",
         "roles": [
@@ -98,18 +109,18 @@
             "detail": "Found a directional candidate for review.",
             "evidence": {
               "market": "EURUSD",
-              "direction": "BUY",
-              "score": 55,
+              "direction": "SELL",
+              "score": 75,
               "scoreCoverage": 100
             }
           },
           {
             "name": "AUDITOR",
-            "status": "BLOCKED",
-            "detail": "One or more pre-checks failed.",
+            "status": "CHECKS_PASSED",
+            "detail": "Research data and risk pre-checks passed; this is not trade approval.",
             "evidence": {
               "quoteValid": true,
-              "spreadVerified": false,
+              "spreadVerified": true,
               "candlesFresh": true,
               "macroClear": true
             }
@@ -128,11 +139,11 @@
             "detail": "Buyer/seller evidence is treated as a proxy, not full order-book or institutional flow.",
             "evidence": {
               "evidence": {
-                "direction": "SELL",
+                "direction": "BUY",
                 "strength": 1,
-                "buyEvidence": 0,
-                "sellEvidence": 1,
-                "closeLocation": 0.286,
+                "buyEvidence": 1,
+                "sellEvidence": 0,
+                "closeLocation": 0.967,
                 "source": "closed-candle location + CVD/OBV/MFI proxies (not exchange-wide executed volume)"
               },
               "limitations": "Spot FX has no consolidated exchange tape; do not invent smart-wallet data."
@@ -140,23 +151,23 @@
           },
           {
             "name": "WARDEN",
-            "status": "RISK_WARNING",
+            "status": "NO_PRECHECK_WARNING",
             "detail": "Monitors spread, data freshness and macro/news risk. Core gates remain authoritative.",
             "evidence": {
               "macroBlocked": false,
               "staleTimeframes": [],
-              "spreadVerified": false,
-              "spread": 0.00004999999999988347
+              "spreadVerified": true,
+              "spread": 0.000050000000000105516
             }
           },
           {
             "name": "TRAIL",
-            "status": "NO_PLAN",
+            "status": "PAPER_PLAN_MONITOR_ONLY",
             "detail": "Tracks the existing paper plan for later review; does not move stops or manage live positions.",
             "evidence": {
-              "entry": null,
-              "stopLoss": null,
-              "takeProfit": null,
+              "entry": 1.07107,
+              "stopLoss": 1.0711016,
+              "takeProfit": 1.0698968,
               "stopManagement": "NO_AUTOMATIC_MODIFICATION"
             }
           },
@@ -176,12 +187,10 @@
           "name": "CHIEF",
           "status": "RESEARCH_COORDINATED",
           "detail": "Seven specialist roles reviewed the same market snapshot. Chief has zero voting weight and cannot approve a trade.",
-          "researchDirection": "BUY",
+          "researchDirection": "SELL",
           "specialistCount": 7,
           "blockedRoles": [
-            "AUDITOR",
-            "TRIGGER",
-            "WARDEN"
+            "TRIGGER"
           ],
           "approvalAuthority": false,
           "signalWeight": 0,
@@ -224,11 +233,11 @@
                 {
                   "timeframe": "H4",
                   "trend": "SELL",
-                  "momentum": "BUY",
+                  "momentum": "SELL",
                   "tradeableVolatility": true
                 }
               ],
-              "higherTimeframeConfirmations": 1
+              "higherTimeframeConfirmations": 2
             },
             "reason": "M5 trend and momentum must align, with at least one higher timeframe confirming both.",
             "baseWeight": 1,
@@ -245,16 +254,11 @@
             "direction": "NO_SIGNAL",
             "status": "NO_SIGNAL",
             "evidence": {
-              "marketStructureShift": "BUY",
-              "fairValueGap": {
-                "direction": "BUY",
-                "lower": 1.07433,
-                "upper": 1.07439,
-                "index": 238
-              },
+              "marketStructureShift": "NO_SIGNAL",
+              "fairValueGap": null,
               "gapUnfilled": false,
-              "swingHigh": 1.07414,
-              "swingLow": 1.07356
+              "swingHigh": 1.07105,
+              "swingLow": 1.07028
             },
             "reason": "Requires a confirmed break of structure and a same-direction unfilled fair-value gap.",
             "baseWeight": 1,
@@ -271,12 +275,12 @@
             "direction": "NO_SIGNAL",
             "status": "NO_SIGNAL",
             "evidence": {
-              "spreadAtr": 0.18469656992042666,
+              "spreadAtr": 0.11627906976769319,
               "spreadLimit": 0.12,
-              "spreadPass": false,
-              "adx": 21.75341928066256,
-              "adxPass": true,
-              "rsi": 54.97775124910203,
+              "spreadPass": true,
+              "adx": 17.247198097870584,
+              "adxPass": false,
+              "rsi": 52.93249373735222,
               "rsiDirection": "NO_SIGNAL",
               "trendDirection": "SELL"
             },
@@ -295,13 +299,13 @@
             "direction": "SELL",
             "status": "DIRECTIONAL_SIGNAL",
             "evidence": {
-              "ma32": 1.0740365625,
-              "ma64": 1.0742054687500002,
-              "ma128": 1.0752564843749997,
-              "octaveMidpoint": 1.074395,
-              "price": 1.07429,
-              "rangeLow": 1.07356,
-              "rangeHigh": 1.07523
+              "ma32": 1.0703840625,
+              "ma64": 1.0710537500000004,
+              "ma128": 1.07255671875,
+              "octaveMidpoint": 1.07123,
+              "price": 1.0707,
+              "rangeLow": 1.06934,
+              "rangeHigh": 1.07312
             },
             "reason": "Trailing MA32/64/128 alignment plus price location relative to the 64-bar octave midpoint; no future-centred averages.",
             "baseWeight": 1,
@@ -318,11 +322,11 @@
             "direction": "NO_SIGNAL",
             "status": "NO_SIGNAL",
             "evidence": {
-              "close": 1.07429,
-              "prior20High": 1.07459,
-              "prior20Low": 1.07356,
-              "sma20": 1.0740185000000004,
-              "sma50": 1.0741078
+              "close": 1.0707,
+              "prior20High": 1.07105,
+              "prior20Low": 1.06934,
+              "sma20": 1.0703944999999997,
+              "sma50": 1.0708250000000001
             },
             "reason": "Requires a closed-candle 20-bar range breakout aligned with trailing SMA20/SMA50 trend.",
             "baseWeight": 1,
@@ -382,23 +386,20 @@
         "layer2": "REJECTED",
         "layer3": "REJECTED",
         "blockers": [
-          "EURUSD spread/ATR 0.1847 exceeds the 0.12 limit",
-          "No fresh, valid bid/ask quote within the market-specific spread/ATR limit",
+          "M5 closed candle does not confirm the higher-timeframe direction",
           "Insufficient forward-paper sample: 1/30 resolved trades",
           "Forward-paper net expectancy is not positive",
           "Forward-paper profit factor is below 1.1",
-          "Independent market-intelligence direction conflicts with candidate",
-          "Entry/stop/target plan is incomplete",
+          "Closed M5 entry trigger is not confirmed",
+          "Current executable-side quote has moved more than 0.2 ATR from the planned entry",
           "Independent signal approval agent did not approve this direction",
           "market-intelligence agent did not independently confirm this direction",
-          "Entry, stop-loss or take-profit is missing",
-          "Spread/ATR 0.1847 exceeds EURUSD limit 0.12",
+          "Executable-side quote is 0.860 ATR from signal reference entry; maximum is 0.2",
           "Five-agent confirmation quorum not met: {\"BUY\":0,\"SELL\":1,\"NO_SIGNAL\":4}",
-          "Fresh bid/ask and market-specific spread/ATR check did not pass",
+          "Required closed M5 entry trigger is not confirmed",
           "Weighted evidence did not meet the candidate-advancement criteria",
-          "higher_timeframe_trend_and_structure: FAIL — {\"H1\":\"SELL\",\"H4\":\"SELL\"}",
-          "pocket_option_style_indicator_confluence: FAIL — {\"votes\":[{\"name\":\"RSI\",\"direction\":\"BUY\"},{\"name\":\"MACD\",\"direction\":\"BUY\"},{\"name\":\"Stochastic\",\"direction\":\"SELL\"},{\"name\":\"Candle streak\",\"direction\":\"SELL\"}],\"aligned\":2,\"required\":3,\"rsiWick\":{\"direction\":\"NONE\",\"wickPercent\":28.571428571428573,\"confirmed\":false},\"note\":\"Research-only confluence adapted from RSI/MACD/Stochastic/Candle Streak; no order execution authority\"}",
-          "quote_and_spread: FAIL — {\"spread\":0.00004999999999988347,\"spreadAtr\":0.18469656992042666,\"spreadAtrLimit\":0.12,\"passed\":false}",
+          "M5_closed_candle_trigger: FAIL — {\"confirmed\":false}",
+          "pocket_option_style_indicator_confluence: FAIL — {\"votes\":[{\"name\":\"RSI\",\"direction\":\"BUY\"},{\"name\":\"MACD\",\"direction\":\"BUY\"},{\"name\":\"Stochastic\",\"direction\":\"BUY\"},{\"name\":\"Candle streak\",\"direction\":\"NEUTRAL\"}],\"aligned\":0,\"required\":3,\"rsiWick\":{\"direction\":\"NONE\",\"wickPercent\":16.39344262298543,\"confirmed\":false},\"note\":\"Research-only confluence adapted from RSI/MACD/Stochastic/Candle Streak; no order execution authority\"}",
           "Signal and candle snapshots do not share one analysis cycle",
           "EURUSD: M5 latest-closed candle is future-dated or stale",
           "BTCUSD: M5 latest-closed candle is future-dated or stale",
@@ -408,28 +409,28 @@
         "watchdog": "PASS",
         "watchdogFailures": []
       },
-      "generatedAt": "2026-12-16T07:30:39.444Z",
-      "generatedAtSlovenia": "2026-12-16 08:30:39",
+      "generatedAt": "2026-12-16T13:48:46.487Z",
+      "generatedAtSlovenia": "2026-12-16 14:48:46",
       "analysisCycle": {
-        "id": "2026-12-16T07:30:09.000Z",
-        "timestampUtc": "2026-12-16T07:30:09.000Z",
-        "timestampSlovenia": "2026-12-16T08:30:09+01:00",
+        "id": "2026-12-16T13:48:07.000Z",
+        "timestampUtc": "2026-12-16T13:48:07.000Z",
+        "timestampSlovenia": "2026-12-16T14:48:07+01:00",
         "timeZone": "Europe/Ljubljana"
       },
       "analysisQuote": {
-        "bid": 1.07386,
-        "ask": 1.07391,
+        "bid": 1.07107,
+        "ask": 1.07112,
         "source": "Biquote live bid/ask",
-        "timestamp": 1797406229000,
+        "timestamp": 1797428907000,
         "timestampQuality": "PROVIDER_TIMESTAMP",
-        "ageMs": 394,
+        "ageMs": 1130,
         "validated": true
       },
       "quoteRefresh": {
         "status": "PASS",
-        "checkedAt": "2026-12-16T07:30:40.455Z",
-        "providerTimestamp": "2026-12-16T07:30:39.000Z",
-        "ageMs": 1455,
+        "checkedAt": "2026-12-16T13:48:47.178Z",
+        "providerTimestamp": "2026-12-16T13:48:46.000Z",
+        "ageMs": 1178,
         "source": "Biquote live bid/ask",
         "venue": "ScoreCM.com"
       }
@@ -443,18 +444,18 @@
       "signalGrade": "B",
       "signalGradeMeaning": "Directional research candidate only; one or more approval gates failed",
       "candidatePlan": {
-        "status": "INDICATIVE_LIVE_QUOTE_PLAN_BELOW_1_TO_2",
-        "entry": 44122.11,
-        "signalReferenceEntry": 44248.6,
+        "status": "INDICATIVE_LIVE_QUOTE_PLAN_TRIGGER_NOT_CONFIRMED",
+        "entry": 43781.12,
+        "signalReferenceEntry": 43762.7,
         "entryReference": "BID (validated executable-side quote)",
-        "stopLoss": 44409.63,
-        "takeProfit": 43926.54,
-        "riskReward": "1:0.68",
-        "riskRewardValue": 0.6801987832920396,
+        "stopLoss": 43975.5,
+        "takeProfit": 43337.1,
+        "riskReward": "1:2.28",
+        "riskRewardValue": 2.2842905964062283,
         "entryTriggerConfirmed": false,
-        "stopMethod": "MARKET_STRUCTURE"
+        "stopMethod": "MARKET_SPECIFIC_ATR"
       },
-      "m5Atr14": 159.61428571428561,
+      "m5Atr14": 118.22142857142742,
       "marketDataQuality": {
         "market": "BTCUSD",
         "volume": {
@@ -466,15 +467,15 @@
           "usableForVolumeProfile": true
         },
         "quoteCandleBasis": {
-          "status": "DIVERGENCE_REVIEW",
+          "status": "WITHIN_REVIEW_BAND",
           "quoteVenue": "Coinbase Exchange",
           "quoteSource": "Coinbase Exchange BTC-USD ticker REST",
           "candleSource": "Kraken XBT/USD spot",
           "sourceLabelsDiffer": true,
-          "quoteMidpoint": 44122.115000000005,
-          "latestClosedCandleClose": 44248.6,
-          "difference": -126.4849999999933,
-          "differenceAtr": 0.7924,
+          "quoteMidpoint": 43781.125,
+          "latestClosedCandleClose": 43762.7,
+          "difference": 18.42500000000291,
+          "differenceAtr": 0.1559,
           "diagnosticOnly": true,
           "note": "Compare venue/source labels and price basis. Existing executable-side entry-drift and quote validation gates remain authoritative."
         }
@@ -504,22 +505,22 @@
       "riskReward": null,
       "quote": {
         "market": "BTCUSD",
-        "bid": 44111.5,
-        "ask": 44111.51,
-        "timestamp": 1797406239868,
-        "receivedAt": 1797406240455,
+        "bid": 43803.19,
+        "ask": 43803.2,
+        "timestamp": 1797428925847,
+        "receivedAt": 1797428927178,
         "timestampQuality": "PROVIDER_TIMESTAMP",
         "source": "Coinbase Exchange BTC-USD ticker REST",
         "venue": "Coinbase Exchange",
         "tradeable": true,
-        "ageMs": 587,
+        "ageMs": 1331,
         "receiveAgeMs": 0,
         "validated": true,
-        "snapshotId": "BTCUSD|1797406239868|1797406240455|44111.5|44111.51|Coinbase Exchange BTC-USD ticker REST|Coinbase Exchange"
+        "snapshotId": "BTCUSD|1797428925847|1797428927178|43803.19|43803.2|Coinbase Exchange BTC-USD ticker REST|Coinbase Exchange"
       },
       "quantDesk": {
         "schemaVersion": 1,
-        "generatedAt": "2026-12-16T07:30:34.007Z",
+        "generatedAt": "2026-12-16T13:48:33.482Z",
         "market": "BTCUSD",
         "mode": "PAPER_RESEARCH_ONLY",
         "roles": [
@@ -560,10 +561,10 @@
             "evidence": {
               "evidence": {
                 "direction": "SELL",
-                "strength": 3,
-                "buyEvidence": 1,
-                "sellEvidence": 3,
-                "closeLocation": 0.886,
+                "strength": 2,
+                "buyEvidence": 0,
+                "sellEvidence": 2,
+                "closeLocation": 0.436,
                 "source": "closed-candle location + CVD/OBV/MFI proxies (not exchange-wide executed volume)"
               },
               "limitations": "Spot FX has no consolidated exchange tape; do not invent smart-wallet data."
@@ -577,7 +578,7 @@
               "macroBlocked": false,
               "staleTimeframes": [],
               "spreadVerified": true,
-              "spread": 0.010000000002037268
+              "spread": 0.00999999999476131
             }
           },
           {
@@ -585,9 +586,9 @@
             "status": "PAPER_PLAN_MONITOR_ONLY",
             "detail": "Tracks the existing paper plan for later review; does not move stops or manage live positions.",
             "evidence": {
-              "entry": 44122.11,
-              "stopLoss": 44409.63057142857,
-              "takeProfit": 43926.538857142856,
+              "entry": 43781.12,
+              "stopLoss": 43975.498571428565,
+              "takeProfit": 43337.10285714286,
               "stopManagement": "NO_AUTOMATIC_MODIFICATION"
             }
           },
@@ -641,13 +642,13 @@
                 {
                   "timeframe": "M15",
                   "trend": "SELL",
-                  "momentum": "SELL",
+                  "momentum": "BUY",
                   "tradeableVolatility": true
                 },
                 {
                   "timeframe": "H1",
                   "trend": "SELL",
-                  "momentum": "BUY",
+                  "momentum": "SELL",
                   "tradeableVolatility": true
                 },
                 {
@@ -670,20 +671,20 @@
           },
           {
             "name": "ICT/SMC structure",
-            "signal": "NO_SIGNAL",
-            "direction": "NO_SIGNAL",
-            "status": "NO_SIGNAL",
+            "signal": "SELL",
+            "direction": "SELL",
+            "status": "DIRECTIONAL_SIGNAL",
             "evidence": {
-              "marketStructureShift": "NO_SIGNAL",
+              "marketStructureShift": "SELL",
               "fairValueGap": {
-                "direction": "BUY",
-                "lower": 44017.1,
-                "upper": 44162.4,
-                "index": 239
+                "direction": "SELL",
+                "lower": 43965.7,
+                "upper": 44012.8,
+                "index": 233
               },
               "gapUnfilled": true,
-              "swingHigh": 45178.8,
-              "swingLow": 43877.1
+              "swingHigh": 44176.6,
+              "swingLow": 43870
             },
             "reason": "Requires a confirmed break of structure and a same-direction unfilled fair-value gap.",
             "baseWeight": 1,
@@ -700,12 +701,12 @@
             "direction": "SELL",
             "status": "DIRECTIONAL_SIGNAL",
             "evidence": {
-              "spreadAtr": 0.00006265103375482048,
+              "spreadAtr": 0.00008458703397175983,
               "spreadLimit": 0.18,
               "spreadPass": true,
-              "adx": 38.751933361533496,
+              "adx": 19.46342650297706,
               "adxPass": true,
-              "rsi": 42.62259115752181,
+              "rsi": 36.8905356965465,
               "rsiDirection": "SELL",
               "trendDirection": "SELL"
             },
@@ -720,17 +721,17 @@
           },
           {
             "name": "Gann/Hurst trend",
-            "signal": "SELL",
-            "direction": "SELL",
-            "status": "DIRECTIONAL_SIGNAL",
+            "signal": "NO_SIGNAL",
+            "direction": "NO_SIGNAL",
+            "status": "NO_SIGNAL",
             "evidence": {
-              "ma32": 44589.809375,
-              "ma64": 44690.16875000002,
-              "ma128": 44712.851562499985,
-              "octaveMidpoint": 44536.55,
-              "price": 44248.6,
-              "rangeLow": 43877.1,
-              "rangeHigh": 45196
+              "ma32": 43959.584375000006,
+              "ma64": 43942.7296875,
+              "ma128": 44291.06328124999,
+              "octaveMidpoint": 43936.75,
+              "price": 43762.7,
+              "rangeLow": 43333,
+              "rangeHigh": 44540.5
             },
             "reason": "Trailing MA32/64/128 alignment plus price location relative to the 64-bar octave midpoint; no future-centred averages.",
             "baseWeight": 1,
@@ -747,11 +748,11 @@
             "direction": "NO_SIGNAL",
             "status": "NO_SIGNAL",
             "evidence": {
-              "close": 44248.6,
-              "prior20High": 44905.7,
-              "prior20Low": 43877.1,
-              "sma20": 44371.299999999996,
-              "sma50": 44688.29200000002
+              "close": 43762.7,
+              "prior20High": 44380.6,
+              "prior20Low": 43752.7,
+              "sma20": 43993.255,
+              "sma50": 43889.958000000006
             },
             "reason": "Requires a closed-candle 20-bar range breakout aligned with trailing SMA20/SMA50 trend.",
             "baseWeight": 1,
@@ -817,21 +818,15 @@
           "BTC H1 squeeze-release is not freshly confirmed and strengthening",
           "BTC M15 close and M5 BOS/liquidity reclaim do not confirm SELL",
           "BTC M5 entry trigger is not confirmed",
-          "BTC trade plan does not meet minimum 1:2 risk/reward",
-          "BTC entry is too far from the last closed M5 price; reject chasing",
           "Insufficient forward-paper sample: 2/30 resolved trades",
           "Forward-paper net expectancy is not positive",
           "Forward-paper profit factor is below 1.1",
-          "Risk/reward is below 1:2",
           "Closed M5 entry trigger is not confirmed",
-          "Current executable-side quote has moved more than 0.25 ATR from the planned entry",
           "Independent signal approval agent did not approve this direction",
-          "Executable-side quote is 0.792 ATR from signal reference entry; maximum is 0.25",
-          "Live-quote risk/reward is below 1:2",
           "Required closed M5 entry trigger is not confirmed",
           "Weighted evidence did not meet the candidate-advancement criteria",
           "M5_closed_candle_trigger: FAIL — {\"confirmed\":false}",
-          "pocket_option_style_indicator_confluence: FAIL — {\"votes\":[{\"name\":\"RSI\",\"direction\":\"SELL\"},{\"name\":\"MACD\",\"direction\":\"SELL\"},{\"name\":\"Stochastic\",\"direction\":\"BUY\"},{\"name\":\"Candle streak\",\"direction\":\"NEUTRAL\"}],\"aligned\":2,\"required\":3,\"rsiWick\":{\"direction\":\"NONE\",\"wickPercent\":50.69605568445309,\"confirmed\":false},\"note\":\"Research-only confluence adapted from RSI/MACD/Stochastic/Candle Streak; no order execution authority\"}",
+          "pocket_option_style_indicator_confluence: FAIL — {\"votes\":[{\"name\":\"RSI\",\"direction\":\"SELL\"},{\"name\":\"MACD\",\"direction\":\"SELL\"},{\"name\":\"Stochastic\",\"direction\":\"BUY\"},{\"name\":\"Candle streak\",\"direction\":\"NEUTRAL\"}],\"aligned\":2,\"required\":3,\"rsiWick\":{\"direction\":\"NONE\",\"wickPercent\":73.28571428571324,\"confirmed\":false},\"note\":\"Research-only confluence adapted from RSI/MACD/Stochastic/Candle Streak; no order execution authority\"}",
           "Signal and candle snapshots do not share one analysis cycle",
           "EURUSD: M5 latest-closed candle is future-dated or stale",
           "BTCUSD: M5 latest-closed candle is future-dated or stale",
@@ -841,28 +836,28 @@
         "watchdog": "PASS",
         "watchdogFailures": []
       },
-      "generatedAt": "2026-12-16T07:30:39.444Z",
-      "generatedAtSlovenia": "2026-12-16 08:30:39",
+      "generatedAt": "2026-12-16T13:48:46.487Z",
+      "generatedAtSlovenia": "2026-12-16 14:48:46",
       "analysisCycle": {
-        "id": "2026-12-16T07:30:09.000Z",
-        "timestampUtc": "2026-12-16T07:30:09.000Z",
-        "timestampSlovenia": "2026-12-16T08:30:09+01:00",
+        "id": "2026-12-16T13:48:07.000Z",
+        "timestampUtc": "2026-12-16T13:48:07.000Z",
+        "timestampSlovenia": "2026-12-16T14:48:07+01:00",
         "timeZone": "Europe/Ljubljana"
       },
       "analysisQuote": {
-        "bid": 44122.11,
-        "ask": 44122.12,
+        "bid": 43781.12,
+        "ask": 43781.13,
         "source": "Coinbase Exchange BTC-USD ticker REST",
-        "timestamp": 1797406233179,
+        "timestamp": 1797428912436,
         "timestampQuality": "PROVIDER_TIMESTAMP",
-        "ageMs": 825,
+        "ageMs": 1041,
         "validated": true
       },
       "quoteRefresh": {
         "status": "PASS",
-        "checkedAt": "2026-12-16T07:30:40.455Z",
-        "providerTimestamp": "2026-12-16T07:30:39.868Z",
-        "ageMs": 587,
+        "checkedAt": "2026-12-16T13:48:47.178Z",
+        "providerTimestamp": "2026-12-16T13:48:45.847Z",
+        "ageMs": 1331,
         "source": "Coinbase Exchange BTC-USD ticker REST",
         "venue": "Coinbase Exchange"
       }
@@ -871,23 +866,23 @@
       "label": "XAU/USD (Gold)",
       "decision": "NO APPROVED TRADE",
       "status": "REJECTED_OR_UNVERIFIED",
-      "candidate": "BUY",
+      "candidate": "SELL",
       "candidateStatus": "DIRECTIONAL_RESEARCH_ONLY_NOT_APPROVED",
       "signalGrade": "B",
       "signalGradeMeaning": "Directional research candidate only; one or more approval gates failed",
       "candidatePlan": {
-        "status": "INDICATIVE_LIVE_QUOTE_PLAN_BELOW_1_TO_2",
-        "entry": 3685.63,
-        "signalReferenceEntry": 3684.14,
-        "entryReference": "ASK (validated executable-side quote)",
-        "stopLoss": 3675.54,
-        "takeProfit": 3701.35,
-        "riskReward": "1:1.56",
-        "riskRewardValue": 1.558548128515483,
+        "status": "INDICATIVE_LIVE_QUOTE_PLAN_TRIGGER_NOT_CONFIRMED",
+        "entry": 3638.46,
+        "signalReferenceEntry": 3632.52,
+        "entryReference": "BID (validated executable-side quote)",
+        "stopLoss": 3643.19,
+        "takeProfit": 3611.18,
+        "riskReward": "1:5.77",
+        "riskRewardValue": 5.7740045107504825,
         "entryTriggerConfirmed": false,
-        "stopMethod": "MARKET_STRUCTURE"
+        "stopMethod": "MARKET_SPECIFIC_ATR"
       },
-      "m5Atr14": 3.495830000000004,
+      "m5Atr14": 6.669364285714339,
       "marketDataQuality": {
         "market": "XAUUSD",
         "volume": {
@@ -904,17 +899,17 @@
           "quoteSource": "Biquote live bid/ask",
           "candleSource": "Twelve Data XAU/USD",
           "sourceLabelsDiffer": true,
-          "quoteMidpoint": 3685.559,
-          "latestClosedCandleClose": 3684.14451,
-          "difference": 1.4144900000001144,
-          "differenceAtr": 0.4046,
+          "quoteMidpoint": 3638.5339999999997,
+          "latestClosedCandleClose": 3632.51887,
+          "difference": 6.015129999999772,
+          "differenceAtr": 0.9019,
           "diagnosticOnly": true,
           "note": "Compare venue/source labels and price basis. Existing executable-side entry-drift and quote validation gates remain authoritative."
         }
       },
-      "score": "50/100 candidate strength · 100% evidence coverage",
+      "score": "75/100 candidate strength · 100% evidence coverage",
       "candidateStrength": {
-        "score": 50,
+        "score": 75,
         "maxScore": 100,
         "evidenceCoveragePct": 100,
         "label": "Candidate strength",
@@ -937,22 +932,22 @@
       "riskReward": null,
       "quote": {
         "market": "XAUUSD",
-        "bid": 3685.293,
-        "ask": 3685.433,
-        "timestamp": 1797406239000,
-        "receivedAt": 1797406240163,
+        "bid": 3638.361,
+        "ask": 3638.501,
+        "timestamp": 1797428926000,
+        "receivedAt": 1797428927143,
         "timestampQuality": "PROVIDER_TIMESTAMP",
         "source": "Biquote live bid/ask",
         "venue": "ScoreCM.com",
         "tradeable": true,
-        "ageMs": 1455,
-        "receiveAgeMs": 292,
+        "ageMs": 1178,
+        "receiveAgeMs": 35,
         "validated": true,
-        "snapshotId": "XAUUSD|1797406239000|1797406240163|3685.293|3685.433|Biquote live bid/ask|ScoreCM.com"
+        "snapshotId": "XAUUSD|1797428926000|1797428927143|3638.361|3638.501|Biquote live bid/ask|ScoreCM.com"
       },
       "quantDesk": {
         "schemaVersion": 1,
-        "generatedAt": "2026-12-16T07:30:39.169Z",
+        "generatedAt": "2026-12-16T13:48:46.096Z",
         "market": "XAUUSD",
         "mode": "PAPER_RESEARCH_ONLY",
         "roles": [
@@ -962,20 +957,20 @@
             "detail": "Found a directional candidate for review.",
             "evidence": {
               "market": "XAUUSD",
-              "direction": "BUY",
-              "score": 50,
+              "direction": "SELL",
+              "score": 75,
               "scoreCoverage": 100
             }
           },
           {
             "name": "AUDITOR",
-            "status": "CHECKS_PASSED",
-            "detail": "Research data and risk pre-checks passed; this is not trade approval.",
+            "status": "BLOCKED",
+            "detail": "One or more pre-checks failed.",
             "evidence": {
               "quoteValid": true,
               "spreadVerified": true,
               "candlesFresh": true,
-              "macroClear": true
+              "macroClear": false
             }
           },
           {
@@ -992,11 +987,11 @@
             "detail": "Buyer/seller evidence is treated as a proxy, not full order-book or institutional flow.",
             "evidence": {
               "evidence": {
-                "direction": "NEUTRAL",
-                "strength": 0,
-                "buyEvidence": 0,
+                "direction": "BUY",
+                "strength": 1,
+                "buyEvidence": 1,
                 "sellEvidence": 0,
-                "closeLocation": 0.384,
+                "closeLocation": 0.972,
                 "source": "closed-candle location + CVD/OBV/MFI proxies (not exchange-wide executed volume)"
               },
               "limitations": "Spot FX has no consolidated exchange tape; do not invent smart-wallet data."
@@ -1004,10 +999,10 @@
           },
           {
             "name": "WARDEN",
-            "status": "NO_PRECHECK_WARNING",
+            "status": "RISK_WARNING",
             "detail": "Monitors spread, data freshness and macro/news risk. Core gates remain authoritative.",
             "evidence": {
-              "macroBlocked": false,
+              "macroBlocked": true,
               "staleTimeframes": [],
               "spreadVerified": true,
               "spread": 0.13999999999987267
@@ -1018,9 +1013,9 @@
             "status": "PAPER_PLAN_MONITOR_ONLY",
             "detail": "Tracks the existing paper plan for later review; does not move stops or manage live positions.",
             "evidence": {
-              "entry": 3685.629,
-              "stopLoss": 3675.5407655000004,
-              "takeProfit": 3701.3519989999995,
+              "entry": 3638.464,
+              "stopLoss": 3643.189852857143,
+              "takeProfit": 3611.176904285714,
               "stopManagement": "NO_AUTOMATIC_MODIFICATION"
             }
           },
@@ -1040,10 +1035,12 @@
           "name": "CHIEF",
           "status": "RESEARCH_COORDINATED",
           "detail": "Seven specialist roles reviewed the same market snapshot. Chief has zero voting weight and cannot approve a trade.",
-          "researchDirection": "BUY",
+          "researchDirection": "SELL",
           "specialistCount": 7,
           "blockedRoles": [
-            "TRIGGER"
+            "AUDITOR",
+            "TRIGGER",
+            "WARDEN"
           ],
           "approvalAuthority": false,
           "signalWeight": 0,
@@ -1060,22 +1057,22 @@
         "fiveDirectionalAgents": [
           {
             "name": "hpFX multi-timeframe",
-            "signal": "NO_SIGNAL",
-            "direction": "NO_SIGNAL",
-            "status": "NO_SIGNAL",
+            "signal": "SELL",
+            "direction": "SELL",
+            "status": "DIRECTIONAL_SIGNAL",
             "evidence": {
               "votes": [
                 {
                   "timeframe": "M5",
                   "trend": "SELL",
-                  "momentum": "BUY",
-                  "tradeableVolatility": false
+                  "momentum": "SELL",
+                  "tradeableVolatility": true
                 },
                 {
                   "timeframe": "M15",
                   "trend": "SELL",
-                  "momentum": "BUY",
-                  "tradeableVolatility": false
+                  "momentum": "SELL",
+                  "tradeableVolatility": true
                 },
                 {
                   "timeframe": "H1",
@@ -1086,11 +1083,11 @@
                 {
                   "timeframe": "H4",
                   "trend": "SELL",
-                  "momentum": "BUY",
+                  "momentum": "SELL",
                   "tradeableVolatility": false
                 }
               ],
-              "higherTimeframeConfirmations": 1
+              "higherTimeframeConfirmations": 3
             },
             "reason": "M5 trend and momentum must align, with at least one higher timeframe confirming both.",
             "baseWeight": 1,
@@ -1103,20 +1100,20 @@
           },
           {
             "name": "ICT/SMC structure",
-            "signal": "NO_SIGNAL",
-            "direction": "NO_SIGNAL",
-            "status": "NO_SIGNAL",
+            "signal": "SELL",
+            "direction": "SELL",
+            "status": "DIRECTIONAL_SIGNAL",
             "evidence": {
-              "marketStructureShift": "NO_SIGNAL",
+              "marketStructureShift": "SELL",
               "fairValueGap": {
-                "direction": "BUY",
-                "lower": 3679.32774,
-                "upper": 3683.10097,
-                "index": 239
+                "direction": "SELL",
+                "lower": 3634.82401,
+                "upper": 3639.23038,
+                "index": 238
               },
               "gapUnfilled": true,
-              "swingHigh": 3684.91675,
-              "swingLow": 3676.06514
+              "swingHigh": 3663.37194,
+              "swingLow": 3654.57004
             },
             "reason": "Requires a confirmed break of structure and a same-direction unfilled fair-value gap.",
             "baseWeight": 1,
@@ -1129,17 +1126,17 @@
           },
           {
             "name": "FxTT market scanner",
-            "signal": "NO_SIGNAL",
-            "direction": "NO_SIGNAL",
-            "status": "NO_SIGNAL",
+            "signal": "SELL",
+            "direction": "SELL",
+            "status": "DIRECTIONAL_SIGNAL",
             "evidence": {
-              "spreadAtr": 0.04004771399063241,
+              "spreadAtr": 0.020991505937042635,
               "spreadLimit": 0.15,
               "spreadPass": true,
-              "adx": 9.774654128595326,
-              "adxPass": false,
-              "rsi": 52.28722399975861,
-              "rsiDirection": "NO_SIGNAL",
+              "adx": 30.546044782653635,
+              "adxPass": true,
+              "rsi": 32.53874785169076,
+              "rsiDirection": "SELL",
               "trendDirection": "SELL"
             },
             "reason": "Requires valid quote cost, acceptable spread/ATR, ADX >= 18 and aligned RSI/trend.",
@@ -1153,17 +1150,17 @@
           },
           {
             "name": "Gann/Hurst trend",
-            "signal": "NO_SIGNAL",
-            "direction": "NO_SIGNAL",
-            "status": "NO_SIGNAL",
+            "signal": "SELL",
+            "direction": "SELL",
+            "status": "DIRECTIONAL_SIGNAL",
             "evidence": {
-              "ma32": 3684.3271415624995,
-              "ma64": 3684.8713912500007,
-              "ma128": 3690.8521782031266,
-              "octaveMidpoint": 3682.66738,
-              "price": 3684.14451,
-              "rangeLow": 3671.07195,
-              "rangeHigh": 3694.26281
+              "ma32": 3652.3210825000006,
+              "ma64": 3656.420149062499,
+              "ma128": 3670.4114029687507,
+              "octaveMidpoint": 3649.5124450000003,
+              "price": 3632.51887,
+              "rangeLow": 3626.60477,
+              "rangeHigh": 3672.42012
             },
             "reason": "Trailing MA32/64/128 alignment plus price location relative to the 64-bar octave midpoint; no future-centred averages.",
             "baseWeight": 1,
@@ -1180,11 +1177,11 @@
             "direction": "NO_SIGNAL",
             "status": "NO_SIGNAL",
             "evidence": {
-              "close": 3684.14451,
-              "prior20High": 3686.57449,
-              "prior20Low": 3676.06514,
-              "sma20": 3681.5377135000003,
-              "sma50": 3685.5228031999995
+              "close": 3632.51887,
+              "prior20High": 3663.37194,
+              "prior20Low": 3626.60477,
+              "sma20": 3650.0699425,
+              "sma50": 3654.3414241999994
             },
             "reason": "Requires a closed-candle 20-bar range breakout aligned with trailing SMA20/SMA50 trend.",
             "baseWeight": 1,
@@ -1197,21 +1194,21 @@
           }
         ],
         "fiveAgentConsensus": {
-          "direction": "NO_SIGNAL",
-          "approved": false,
+          "direction": "SELL",
+          "approved": true,
           "requiredVotes": 3,
           "totalAgents": 5,
           "counts": {
             "BUY": 0,
-            "SELL": 0,
-            "NO_SIGNAL": 5
+            "SELL": 4,
+            "NO_SIGNAL": 1
           },
           "weightedScores": {
             "BUY": 0,
-            "SELL": 0
+            "SELL": 4
           },
-          "weightedAgreementPct": 0,
-          "agreementPct": 0,
+          "weightedAgreementPct": 100,
+          "agreementPct": 80,
           "rule": "At least 3 of 5 independent agents and at least 60% of directional reliability-weighted support must agree; otherwise NO_SIGNAL."
         },
         "fiveAgentValidationFramework": {
@@ -1245,24 +1242,21 @@
         "layer3": "REJECTED",
         "blockers": [
           "Gold M5 trigger candle does not confirm H1/M15 direction",
+          "Scheduled high-impact gold news window",
           "Economic/news risk is HIGH",
           "Insufficient forward-paper sample: 0/30 resolved trades",
           "Forward-paper net expectancy is not positive",
           "Forward-paper profit factor is below 1.1",
-          "Independent market-intelligence direction conflicts with candidate",
-          "Risk/reward is below 1:2",
           "Closed M5 entry trigger is not confirmed",
           "Current executable-side quote has moved more than 0.2 ATR from the planned entry",
           "Independent signal approval agent did not approve this direction",
           "market-intelligence agent did not independently confirm this direction",
-          "Executable-side quote is 0.425 ATR from signal reference entry; maximum is 0.2",
-          "Live-quote risk/reward is below 1:2",
-          "Five-agent confirmation quorum not met: {\"BUY\":0,\"SELL\":0,\"NO_SIGNAL\":5}",
+          "Executable-side quote is 0.891 ATR from signal reference entry; maximum is 0.2",
+          "Macro/event-risk hard gate is active",
           "Required closed M5 entry trigger is not confirmed",
           "Weighted evidence did not meet the candidate-advancement criteria",
-          "higher_timeframe_trend_and_structure: FAIL — {\"H1\":\"SELL\",\"H4\":\"SELL\"}",
           "M5_closed_candle_trigger: FAIL — {\"confirmed\":false}",
-          "pocket_option_style_indicator_confluence: FAIL — {\"votes\":[{\"name\":\"RSI\",\"direction\":\"BUY\"},{\"name\":\"MACD\",\"direction\":\"BUY\"},{\"name\":\"Stochastic\",\"direction\":\"NEUTRAL\"},{\"name\":\"Candle streak\",\"direction\":\"NEUTRAL\"}],\"aligned\":2,\"required\":3,\"rsiWick\":{\"direction\":\"NONE\",\"wickPercent\":61.6300447111402,\"confirmed\":false},\"note\":\"Research-only confluence adapted from RSI/MACD/Stochastic/Candle Streak; no order execution authority\"}",
+          "pocket_option_style_indicator_confluence: FAIL — {\"votes\":[{\"name\":\"RSI\",\"direction\":\"SELL\"},{\"name\":\"MACD\",\"direction\":\"SELL\"},{\"name\":\"Stochastic\",\"direction\":\"BUY\"},{\"name\":\"Candle streak\",\"direction\":\"NEUTRAL\"}],\"aligned\":2,\"required\":3,\"rsiWick\":{\"direction\":\"NONE\",\"wickPercent\":5.633797377170534,\"confirmed\":false},\"note\":\"Research-only confluence adapted from RSI/MACD/Stochastic/Candle Streak; no order execution authority\"}",
           "Signal and candle snapshots do not share one analysis cycle",
           "EURUSD: M5 latest-closed candle is future-dated or stale",
           "BTCUSD: M5 latest-closed candle is future-dated or stale",
@@ -1272,28 +1266,28 @@
         "watchdog": "PASS",
         "watchdogFailures": []
       },
-      "generatedAt": "2026-12-16T07:30:39.444Z",
-      "generatedAtSlovenia": "2026-12-16 08:30:39",
+      "generatedAt": "2026-12-16T13:48:46.487Z",
+      "generatedAtSlovenia": "2026-12-16 14:48:46",
       "analysisCycle": {
-        "id": "2026-12-16T07:30:09.000Z",
-        "timestampUtc": "2026-12-16T07:30:09.000Z",
-        "timestampSlovenia": "2026-12-16T08:30:09+01:00",
+        "id": "2026-12-16T13:48:07.000Z",
+        "timestampUtc": "2026-12-16T13:48:07.000Z",
+        "timestampSlovenia": "2026-12-16T14:48:07+01:00",
         "timeZone": "Europe/Ljubljana"
       },
       "analysisQuote": {
-        "bid": 3685.489,
-        "ask": 3685.629,
+        "bid": 3638.464,
+        "ask": 3638.604,
         "source": "Biquote live bid/ask",
-        "timestamp": 1797406238000,
+        "timestamp": 1797428925000,
         "timestampQuality": "PROVIDER_TIMESTAMP",
-        "ageMs": 1168,
+        "ageMs": 1094,
         "validated": true
       },
       "quoteRefresh": {
         "status": "PASS",
-        "checkedAt": "2026-12-16T07:30:40.455Z",
-        "providerTimestamp": "2026-12-16T07:30:39.000Z",
-        "ageMs": 1455,
+        "checkedAt": "2026-12-16T13:48:47.178Z",
+        "providerTimestamp": "2026-12-16T13:48:46.000Z",
+        "ageMs": 1178,
         "source": "Biquote live bid/ask",
         "venue": "ScoreCM.com"
       }
@@ -1301,21 +1295,21 @@
   },
   "quoteRefresh": {
     "status": "PASS",
-    "checkedAt": "2026-12-16T07:30:40.455Z",
+    "checkedAt": "2026-12-16T13:48:47.178Z",
     "provider": "Biquote EURUSD/XAUUSD + Coinbase BTCUSD (Twelve Data timestamped fallback; no Railway dependency)",
     "failures": []
   },
   "liveMarketSynchronization": {
     "status": "BLOCKED",
-    "checkedAt": "2026-12-16T07:30:40.493Z",
-    "analysisCycleId": "2026-12-16T07:30:09.000Z",
+    "checkedAt": "2026-12-16T13:48:47.249Z",
+    "analysisCycleId": "2026-12-16T13:48:07.000Z",
     "thresholds": {
       "maxQuoteAgeMs": 15000,
       "maxQuoteSkewMs": 15000,
       "maxCandleAgeMs": 600000
     },
-    "quoteTimestampSkewMs": 868,
-    "sharedClosedM5Timestamp": "2026-12-16T05:10:00.000Z",
+    "quoteTimestampSkewMs": 153,
+    "sharedClosedM5Timestamp": "2026-12-16T07:30:00.000Z",
     "failures": [
       "Signal and candle snapshots do not share one analysis cycle",
       "EURUSD: M5 latest-closed candle is future-dated or stale",
@@ -1328,29 +1322,29 @@
         "issues": [
           "M5 latest-closed candle is future-dated or stale"
         ],
-        "quoteAgeMs": 1493,
-        "candleAgeMs": 8440493
+        "quoteAgeMs": 1249,
+        "candleAgeMs": 22727249
       },
       "BTCUSD": {
         "status": "BLOCKED",
         "issues": [
           "M5 latest-closed candle is future-dated or stale"
         ],
-        "quoteAgeMs": 625,
-        "candleAgeMs": 8440493
+        "quoteAgeMs": 1402,
+        "candleAgeMs": 22727249
       },
       "XAUUSD": {
         "status": "BLOCKED",
         "issues": [
           "M5 latest-closed candle is future-dated or stale"
         ],
-        "quoteAgeMs": 1493,
-        "candleAgeMs": 8440493
+        "quoteAgeMs": 1249,
+        "candleAgeMs": 22727249
       }
     }
   },
   "watchdog": {
-    "checkedAt": "2026-12-16T07:30:40.936Z",
+    "checkedAt": "2026-12-16T13:48:47.916Z",
     "status": "PASS",
     "thresholds": {
       "maxSignalAgeMs": 600000,
@@ -1361,18 +1355,18 @@
     "markets": {
       "EURUSD": {
         "issues": [],
-        "candleAgeMs": 40936,
-        "quoteAgeMs": 1936
+        "candleAgeMs": 227916,
+        "quoteAgeMs": 1916
       },
       "BTCUSD": {
         "issues": [],
-        "candleAgeMs": 40936,
-        "quoteAgeMs": 1068
+        "candleAgeMs": 227916,
+        "quoteAgeMs": 2069
       },
       "XAUUSD": {
         "issues": [],
-        "candleAgeMs": 40936,
-        "quoteAgeMs": 1936
+        "candleAgeMs": 227916,
+        "quoteAgeMs": 1916
       }
     }
   }
