@@ -37,6 +37,7 @@ import { evaluateA1Heart } from "./a1-heart.js";
 import { evaluateGithubResearchIntegrations } from "./github-research-confluence.js";
 import { assessCandleVolume, assessQuoteCandleBasis } from "./market-data-quality.js";
 import { runEightAgentQuantDesk } from "./quant-desk.js";
+import { buildBtcAgentMixture } from "./btc-agent-mixture.js";
 
 const DATA_DIR = process.env.DATA_DIR ?? "data";
 const WINDOW = 240;
@@ -646,6 +647,19 @@ async function analyseMarket(market, macroContext) {
   });
   console.log("EIGHT-AGENT QUANT DESK — RESEARCH ONLY:", JSON.stringify(quantDesk));
 
+  // Awesome LLM Apps-inspired mixture: compare independent BTC reviewer families.
+  // This is a research-only observer; it cannot change candidate or approval.
+  const btcAgentMixture = market.symbol === "BTCUSD" ? buildBtcAgentMixture({
+    candidate: directionalCandidate,
+    deterministicAgents: agentReport,
+    llm: llmReport,
+    externalAgents: githubResearch,
+    quantDesk,
+    marketReview,
+    btcSignalQuality
+  }) : null;
+  if (btcAgentMixture) console.log("BTC MULTI-PANEL AGENT MIXTURE — ZERO-WEIGHT RESEARCH ONLY:", JSON.stringify(btcAgentMixture));
+
   // Publish the research candidate as soon as deterministic market scoring is
   // available. This is deliberately before independent approval agents and
   // never changes the candidate or relaxes any downstream hard gate.
@@ -778,7 +792,7 @@ async function analyseMarket(market, macroContext) {
       macro: macroContext,
       frames: results,
       marketIntelligence: marketReview,
-      decisionLayers: { discovery: discoveryLayer, weightedScore, verification: verificationLayer, execution: executionLayer, btcSignalQuality },
+      decisionLayers: { discovery: discoveryLayer, weightedScore, verification: verificationLayer, execution: executionLayer, btcSignalQuality, btcAgentMixture },
       approval,
       verification,
       githubAgentEvidence: githubResearch,
