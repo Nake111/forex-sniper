@@ -4,6 +4,7 @@ export function evaluateBtcReferenceQuality(snapshot, {
   now = Date.now(),
   maxAgeMs = 30_000,
   maxBookDeviationPct = 0.20,
+  maxSpreadPct = 0.05,
   maxVenueDeviationPct = 0.35
 } = {}) {
   const blockers = [];
@@ -23,6 +24,11 @@ export function evaluateBtcReferenceQuality(snapshot, {
   const spread = ask - bid;
   if (![last, bid, ask].every(finite) || last <= 0 || bid <= 0 || ask <= 0 || bid > ask) {
     blockers.push("Binance reference price or bid/ask is invalid");
+  }
+
+  const spreadPct = finite(last) && last > 0 && finite(spread) ? spread / last * 100 : null;
+  if (spreadPct !== null && spreadPct > maxSpreadPct) {
+    blockers.push("Binance bid/ask spread exceeds the reference-quality limit");
   }
 
   const bookMid = finite(bid) && finite(ask) ? (bid + ask) / 2 : NaN;
@@ -57,11 +63,13 @@ export function evaluateBtcReferenceQuality(snapshot, {
     metrics: {
       snapshotAgeMs: finite(ageMs) ? ageMs : null,
       spread,
+      spreadPct,
       bookDeviationPct,
       venueDeviationPct,
       coinbaseAgeMs,
       maxAgeMs,
       maxBookDeviationPct,
+      maxSpreadPct,
       maxVenueDeviationPct
     }
   };
