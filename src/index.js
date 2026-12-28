@@ -4,6 +4,7 @@ import { tradePlan, finalAction } from "./trade-plan.js";
 import { evaluateSignal } from "./signal.js";
 import { analyseDonchian, evaluateDonchianSignal } from "./donchian-strategy.js";
 import { evaluateCombinedSignal } from "./combined-signal.js";
+import { buildBtcAgentMixture } from "./btc-agent-mixture.js";
 
 const MIN_HISTORY = 220;
 const INTERVALS = { M5: 5 * 60 * 1000, M15: 15 * 60 * 1000, H1: 60 * 60 * 1000 };
@@ -100,6 +101,7 @@ async function main() {
   const confirmation = { status: combined.confirmation };
   const plan = tradePlan(signal, results.M5, confirmation);
   const action = finalAction(signal, plan);
+  const agentMixture = buildBtcAgentMixture({ legacySignal, donchianSignal, combinedSignal: signal, results, freshness, onlineMarket, plan });
   const record = {
     schemaVersion: 2,
     symbol: "BTCUSD",
@@ -118,6 +120,7 @@ async function main() {
     bullishEvidence: combined.bullishEvidence,
     bearishEvidence: combined.bearishEvidence,
     blockers: combined.blockers,
+    agentMixture,
     marketContext: Object.fromEntries(["M5", "M15", "H1"].map(tf => {
       const r = results[tf];
       return [tf, {
@@ -146,6 +149,7 @@ async function main() {
   console.log("EVIDENCE SCORE:", combined.scores);
   console.log("REASONS:", combined.reasons);
   console.log("BLOCKERS:", combined.blockers);
+  console.log("AGENT MIXTURE:", JSON.stringify(agentMixture));
   console.log("DATA SOURCE:", record.dataSource);
   console.log("CANDLE COUNTS:", record.candleCounts);
   if (plan) {
