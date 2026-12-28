@@ -73,6 +73,6 @@ test("normalizes market direction but does not approve unknown BTC quality", () 
 
 test("warns that reviewer families can share candle inputs", () => {
   const result = buildBtcAgentMixture(alignedInput());
-  assert.match(result.evidenceLineage.independenceWarning, /not assumed statistically independent/);
+  assert.match(result.evidenceLineage.independenceWarning, /not equivalent to independent market-data confirmation/);
   assert.equal(result.evidenceLineage.separateValidation.length, 6);
 });
