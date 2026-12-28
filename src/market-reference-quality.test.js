@@ -63,3 +63,12 @@ test("missing snapshot fails closed", () => {
   assert.equal(result.ok, false);
   assert.equal(result.status, "UNAVAILABLE");
 });
+
+test("blocks missing Coinbase cross-exchange reference", () => {
+  const now = Date.now();
+  const data = snapshot(now);
+  data.coinbaseBtcUsd = null;
+  const result = evaluateBtcReferenceQuality(data, { now });
+  assert.equal(result.ok, false);
+  assert.ok(result.blockers.includes("Coinbase cross-exchange reference is unavailable"));
+});
