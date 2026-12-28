@@ -5,6 +5,7 @@ import { evaluateSignal } from "./signal.js";
 import { analyseDonchian, evaluateDonchianSignal } from "./donchian-strategy.js";
 import { evaluateCombinedSignal } from "./combined-signal.js";
 import { buildBtcAgentMixture } from "./btc-agent-mixture.js";
+import { evaluateBtcReferenceQuality } from "./market-reference-quality.js";
 
 const MIN_HISTORY = 220;
 const INTERVALS = { M5: 5 * 60 * 1000, M15: 15 * 60 * 1000, H1: 60 * 60 * 1000 };
@@ -96,12 +97,13 @@ async function main() {
     }
   }
 
-  const combined = evaluateCombinedSignal({ results, donchian, legacySignal, freshness });
+  const referenceQuality = evaluateBtcReferenceQuality(onlineMarket);
+  const combined = evaluateCombinedSignal({ results, donchian, legacySignal, freshness, referenceQuality });
   const signal = combined.signal;
   const confirmation = { status: combined.confirmation };
   const plan = tradePlan(signal, results.M5, confirmation);
   const action = finalAction(signal, plan);
-  const agentMixture = buildBtcAgentMixture({ legacySignal, donchianSignal, combinedSignal: signal, results, freshness, onlineMarket, plan });
+  const agentMixture = buildBtcAgentMixture({ legacySignal, donchianSignal, combinedSignal: signal, results, freshness, referenceQuality, onlineMarket, plan });
   const record = {
     schemaVersion: 2,
     symbol: "BTCUSD",
@@ -111,6 +113,7 @@ async function main() {
     signalBarTime: new Date(m5.at(-1).timestamp).toISOString(),
     candleCounts: { M5: m5.length, M15: m15.length, H1: h1.length },
     freshness,
+    referenceQuality,
     legacySignal,
     donchianSignal,
     combinedSignal: signal,
