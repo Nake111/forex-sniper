@@ -56,9 +56,11 @@ export function buildBtcAgentMixture({
   const allAligned = strategy.direction && htf.direction &&
     strategy.direction === htf.direction &&
     entry.direction === htf.direction && conflicts.length === 0;
+  const dataBlocked = freshness.ok !== true || referenceQuality?.ok !== true;
   const status = conflicts.length ? "CONFLICT"
-    : allAligned ? "THREE_LAYER_CONFLUENCE"
-      : "INSUFFICIENT_LAYER_ALIGNMENT";
+    : dataBlocked ? "BLOCKED_BY_DATA_QUALITY"
+      : allAligned ? "THREE_LAYER_CONFLUENCE"
+        : "INSUFFICIENT_LAYER_ALIGNMENT";
 
   const blockers = [
     ...(freshness.ok === true ? [] : freshness.reasons ?? ["Candle freshness not verified"]),
@@ -75,7 +77,7 @@ export function buildBtcAgentMixture({
     layers: { strategyFamily: strategy, higherTimeframe: htf, entryTiming: entry },
     mixture: {
       status,
-      researchDirection: allAligned ? strategy.direction : null,
+      researchDirection: allAligned && !dataBlocked ? strategy.direction : null,
       correlatedStrategyPanels: 3,
       directionalLayerCount: [strategy, htf, entry].filter(layer => layer.direction).length,
       conflicts
