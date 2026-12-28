@@ -55,6 +55,7 @@ test("missing freshness or reference quality is explicitly blocked", () => {
     results: context("BUY"), freshness: { ok: false, reasons: ["M5 stale"] },
     referenceQuality: { ok: false, blockers: ["Reference snapshot stale"] }
   });
-  assert.equal(result.mixture.status, "THREE_LAYER_CONFLUENCE");
+  assert.equal(result.mixture.status, "BLOCKED_BY_DATA_QUALITY");
+  assert.equal(result.mixture.researchDirection, null);
   assert.deepEqual(result.blockers, ["M5 stale", "Reference snapshot stale"]);
 });
