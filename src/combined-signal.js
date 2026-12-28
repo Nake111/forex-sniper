@@ -7,13 +7,17 @@ function donchianAgrees(side, breakout, h1Aligned, m15, m5) {
   return m5.close < m5.ema20 && m5.rsi14 <= 50 && m5.rsi14 >= 28;
 }
 
-export function evaluateCombinedSignal({ results, donchian, legacySignal = "HOLD", freshness = { ok: true } }) {
+export function evaluateCombinedSignal({ results, donchian, legacySignal = "HOLD", freshness = { ok: true }, referenceQuality = null }) {
   const m5 = results?.M5, m15 = results?.M15, h1 = results?.H1;
   if (!m5 || !m15 || !h1 || !donchian?.M5 || !donchian?.M15 || !donchian?.H1) {
     return { signal: "HOLD", confirmation: "INSUFFICIENT DATA", scores: { bullish: 0, bearish: 0 }, reasons: [], blockers: ["Missing timeframe analysis"] };
   }
   if (!freshness?.ok) {
     return { signal: "HOLD", confirmation: "STALE DATA", scores: { bullish: 0, bearish: 0 }, reasons: [], blockers: freshness?.reasons ?? ["Market data is stale"] };
+  }
+
+  if (referenceQuality && referenceQuality.ok !== true) {
+    return { signal: "HOLD", confirmation: "REFERENCE DATA BLOCKED", scores: { bullish: 0, bearish: 0 }, reasons: [], blockers: referenceQuality.blockers?.length ? referenceQuality.blockers : ["Reference market quality is not verified"] };
   }
 
   const d5 = donchian.M5, d15 = donchian.M15;
