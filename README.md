@@ -67,6 +67,10 @@ Headline news remains supplemental and cannot override the calendar gate. A clea
 
 The Strategy Performance page includes per-agent forward-paper scorecards, market/regime breakdowns, and Chief consensus/disagreement history. All weights remain zero and all approval/risk gates remain unchanged. See [docs/phase2-agent-accountability.md](docs/phase2-agent-accountability.md).
 
+## BTC Awesome LLM Apps-inspired agent mixture
+
+The BTCUSD report now compares local deterministic specialists, the optional six-role Gemini panel and external strategy agents using a Mixture-of-Agents-style evidence summary. It surfaces cross-panel agreement, disagreement and missing panels, and journals the result as research-only diagnostics. It has zero signal weight and cannot change the candidate or approve a trade. No new paid model provider or API key is required. See [docs/btc-awesome-llm-agent-mixture.md](docs/btc-awesome-llm-agent-mixture.md).
+
 ## Eight-agent Quant Desk (research-only)
 
 A role-separated desk inspired by the supplied reference is integrated as a zero-weight observer: Scout, Auditor, Trigger, Tracker, Warden, Trail, Pulse and Chief. It publishes specialist diagnostics into the existing analysis and Second Brain journal, but cannot approve or alter a signal. FX-specific data limitations are explicit; crypto-only token checks and smart-wallet assumptions are not fabricated. See [docs/eight-agent-quant-desk.md](docs/eight-agent-quant-desk.md).
