@@ -4,7 +4,10 @@ const normalize = value => value === "BULLISH" ? "BUY" : value === "BEARISH" ? "
 
 function summarizePanel(name, agents, status = "AVAILABLE") {
   const rows = Array.isArray(agents) ? agents : [];
-  if (!rows.length) return { name, status: status === "AVAILABLE" ? "UNAVAILABLE" : status, sampleSize: 0, buy: 0, sell: 0, hold: 0, direction: null, evidence: [] };
+  if (!rows.length) return {
+    name, status: status === "AVAILABLE" ? "UNAVAILABLE" : status,
+    sampleSize: 0, buy: 0, sell: 0, hold: 0, direction: null, evidence: []
+  };
   const votes = rows.map(agent => normalize(agent?.direction ?? agent?.vote ?? agent?.decision));
   const buy = votes.filter(value => value === "BUY").length;
   const sell = votes.filter(value => value === "SELL").length;
@@ -22,9 +25,9 @@ function summarizePanel(name, agents, status = "AVAILABLE") {
 }
 
 /**
- * Mixture-of-agents inspired BTC research aggregator.
- * It compares independent source families, exposes disagreement and missing
- * panels, and is deliberately unable to vote, approve, or change the signal.
+ * Correlation-aware reviewer coordinator for BTCUSD.
+ * Reviewer families are compared descriptively, not treated as independent
+ * market samples. Independent market/quote/order-flow gates remain authoritative.
  */
 export function buildBtcAgentMixture({
   candidate = "HOLD", deterministicAgents = {}, llm = {}, externalAgents = {},
@@ -40,37 +43,58 @@ export function buildBtcAgentMixture({
   const families = [localPanel, cloudPanel, externalPanel];
   const directionalFamilies = families.filter(panel => directional(panel.direction));
   const directions = [...new Set(directionalFamilies.map(panel => panel.direction))];
-  const mixtureStatus = directions.length > 1 ? "CONFLICT"
-    : directionalFamilies.length >= 2 ? "CROSS_PANEL_AGREEMENT"
-      : directionalFamilies.length === 1 ? "SINGLE_PANEL_ONLY"
-        : "NO_DIRECTIONAL_CONSENSUS";
+  const panelConsensus = directionalFamilies.length === families.length && directions.length === 1;
+  const panelDirection = panelConsensus ? directions[0] : null;
 
-  const result = {
-    schemaVersion: 1,
+  const marketDirection = normalize(marketReview?.direction);
+  const marketReviewAligned = marketReview?.approved === true &&
+    directional(marketDirection) && marketDirection === panelDirection;
+  const btcQualityPassed = btcSignalQuality?.approved === true &&
+    (btcSignalQuality.direction == null || normalize(btcSignalQuality.direction) === panelDirection);
+  const missingIndependentChecks = [];
+  if (!marketReviewAligned) missingIndependentChecks.push("Independent market-intelligence review did not approve the same direction");
+  if (!btcQualityPassed) missingIndependentChecks.push("BTC quote, order-flow, entry and risk-quality gate did not pass");
+
+  const status = directions.length > 1 ? "CONFLICT"
+    : panelConsensus && marketReviewAligned && btcQualityPassed ? "VALIDATED_RESEARCH_CONFLUENCE"
+      : panelConsensus ? "PANEL_CONFLUENCE_UNVERIFIED"
+        : directionalFamilies.length ? "PARTIAL_PANEL_DIRECTION"
+          : "NO_DIRECTIONAL_CONSENSUS";
+
+  return {
+    schemaVersion: 2,
     generatedAt,
     market: "BTCUSD",
     mode: "PAPER_RESEARCH_ONLY",
     candidate: normalize(candidate),
     sourcePanels: families,
     mixture: {
-      status: mixtureStatus,
-      researchDirection: directions.length === 1 ? directions[0] : null,
+      status,
+      panelDirection,
+      validatedResearchDirection: status === "VALIDATED_RESEARCH_CONFLUENCE" ? panelDirection : null,
       availablePanels: families.filter(panel => panel.sampleSize > 0).length,
       directionalPanels: directionalFamilies.length,
-      agreementRatio: directionalFamilies.length
+      panelAgreementRatio: directionalFamilies.length
         ? Number((directionalFamilies.filter(panel => panel.direction === directions[0]).length / directionalFamilies.length).toFixed(3))
         : null,
       disagreement: directions.length > 1
-        ? directionalFamilies.map(panel => ({ panel: panel.name, direction: panel.direction })) : []
+        ? directionalFamilies.map(panel => ({ panel: panel.name, direction: panel.direction })) : [],
+      missingIndependentChecks
+    },
+    evidenceLineage: {
+      reviewerFamilies: families.map(panel => panel.name),
+      sharedMarketInputs: "Reviewers may reuse the same closed candles, indicators and market snapshot.",
+      independenceWarning: "Reviewer agreement is not equivalent to independent market-data confirmation or independent statistical samples.",
+      separateValidation: ["market-intelligence quote/context review", "BTC spot/futures order flow", "executable bid/ask and spread", "M5 entry trigger", "minimum 1:2 risk/reward", "out-of-sample and paper-performance gates"]
     },
     independentChecks: {
       marketIntelligence: {
-        status: marketReview?.approved === true ? "APPROVED_FOR_REVIEW" : "NOT_APPROVED",
-        direction: normalize(marketReview?.direction),
+        status: marketReviewAligned ? "APPROVED_SAME_DIRECTION" : "NOT_APPROVED",
+        direction: marketDirection,
         blockers: (marketReview?.blockers ?? []).slice(0, 8).map(String)
       },
       btcSignalQuality: {
-        status: btcSignalQuality?.approved === true ? "PASSED" : btcSignalQuality ? "BLOCKED" : "UNAVAILABLE",
+        status: btcQualityPassed ? "PASSED" : btcSignalQuality ? "BLOCKED" : "UNAVAILABLE",
         blockers: (btcSignalQuality?.blockers ?? []).slice(0, 8).map(String)
       },
       quantDesk: {
@@ -81,10 +105,10 @@ export function buildBtcAgentMixture({
       }
     },
     limitations: [
-      "Panel agreement is descriptive, not a probability or profitability estimate.",
-      "A panel with HOLD or missing output is not counted as directional agreement.",
-      "Cloud or external-agent failure never creates a BUY or SELL.",
-      "Order-flow, quote freshness, spread, calendar, entry trigger, OOS and risk gates remain independent."
+      "Panel agreement is descriptive, not a probability, confidence percentage, or profitability estimate.",
+      "Reviewer families can share candle data and therefore are not assumed statistically independent.",
+      "A panel timeout or missing output never counts as directional agreement.",
+      "Only the existing Forex Sniper approval chain can approve a paper signal; this observer cannot change its candidate."
     ],
     safety: {
       signalWeight: 0,
@@ -94,5 +118,4 @@ export function buildBtcAgentMixture({
       finalAuthority: "EXISTING_FOREX_SNIPER_APPROVAL_CHAIN"
     }
   };
-  return result;
 }

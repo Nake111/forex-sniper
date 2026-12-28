@@ -254,3 +254,7 @@ Source references:
 ## Profitability evidence gate
 
 The strategy-selection, independent validation, execution-cost, BUY/SELL accountability, and paper-trading promotion rules are documented in [docs/profitability-evidence-gate.md](docs/profitability-evidence-gate.md). This is the project's acceptance policy: no strategy is labelled profitable without positive net expectancy and independent evidence; weak or unverified setups remain research-only or return NO APPROVED TRADE.
+
+## BTCUSD correlation-aware agent confluence
+
+The BTC agent mixture separates reviewer-panel agreement from independent market validation. It distinguishes disagreement, partial panel direction, unverified panel confluence, and validated research confluence. Reviewer panels may reuse the same candles and market snapshot, so agreement is not treated as independent samples, a probability, or profitability evidence. A validated research-confluence label additionally requires the existing market-intelligence review and BTC signal-quality gate to approve the same direction. This observer has zero signal weight and cannot approve a trade or place orders. Existing quote, order-flow, spread, entry, 1:2 R:R, out-of-sample and paper-performance gates remain authoritative. See [docs/btc-agent-confluence.md](docs/btc-agent-confluence.md).
