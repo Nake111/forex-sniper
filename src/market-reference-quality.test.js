@@ -55,7 +55,7 @@ test("blocks an invalid or unusually wide Binance book midpoint", () => {
   data.ask = 50200;
   const result = evaluateBtcReferenceQuality(data, { now });
   assert.equal(result.ok, false);
-  assert.ok(result.blockers.some(item => item.includes("midpoint")));
+  assert.ok(result.blockers.some(item => item.includes("spread exceeds")));
 });
 
 test("missing snapshot fails closed", () => {
