@@ -34,6 +34,9 @@ export function evaluateBtcReferenceQuality(snapshot, {
 
   const venuePrice = Number(snapshot.coinbaseBtcUsd?.price);
   let venueDeviationPct = null;
+  if (!snapshot.coinbaseBtcUsd || !finite(venuePrice) || venuePrice <= 0) {
+    blockers.push("Coinbase cross-exchange reference is unavailable");
+  }
   if (finite(venuePrice) && venuePrice > 0 && finite(last) && last > 0) {
     venueDeviationPct = Math.abs(venuePrice - last) / last * 100;
     if (venueDeviationPct > maxVenueDeviationPct) {
