@@ -680,6 +680,7 @@ async function analyseMarket(market, macroContext) {
     quoteValidation: quoteValidation.valid ? "VALID" : "INVALID_OR_UNAVAILABLE",
     marketSurveillance: results.M5.surveillance ?? null,
     btcSignalQuality,
+    btcAgentMixture,
     alphaPipResearch: results.M5.alphaPip ?? null,
     githubResearchAgents: githubResearch.agents,
     githubResearchConsensus: githubResearch.consensus,
