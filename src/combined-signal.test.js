@@ -76,3 +76,10 @@ test("recent BOS age is normalized when supplied as a numeric string", () => {
   f.donchian.M15.previousChannelLow20 = 65;
   assert.equal(evaluateCombinedSignal(f).signal, "SELL");
 });
+
+test("invalid reference quality blocks otherwise aligned BUY evidence", () => {
+  const result = evaluateCombinedSignal({ ...fixture(), referenceQuality: { ok: false, blockers: ["Cross-exchange price mismatch"] } });
+  assert.equal(result.signal, "HOLD");
+  assert.equal(result.confirmation, "REFERENCE DATA BLOCKED");
+  assert.deepEqual(result.blockers, ["Cross-exchange price mismatch"]);
+});
