@@ -1,42 +1,42 @@
 {
   "schemaVersion": 2,
   "symbol": "BTCUSD",
-  "generatedAt": "2027-01-01T21:26:48.790Z",
+  "generatedAt": "2027-01-02T02:05:19.418Z",
   "dataSource": "Binance Spot BTCUSDT public API; not a direct Vantage feed",
   "onlineMarketSnapshot": {
     "schemaVersion": 1,
     "symbol": "BTCUSDT",
     "instrumentType": "spot",
-    "generatedAt": "2027-01-01T21:26:48.285Z",
+    "generatedAt": "2027-01-02T02:05:19.143Z",
     "source": "Binance Spot public market-data API",
     "sourceUrl": "https://data-api.binance.vision",
     "referenceOnly": "BTCUSDT spot is a market proxy, not Vantage BTCUSD CFD pricing",
-    "lastPrice": 47949.21,
-    "bid": 47949.2,
-    "ask": 47949.21,
-    "bidQty": 11.3269,
-    "askQty": 0.07554,
-    "spread": 0.010000000002037268,
-    "change24h": -1510.51,
-    "changePercent24h": -3.054,
-    "high24h": 49728.99,
-    "low24h": 47707.04,
-    "baseVolume24h": 14339.46598,
-    "quoteVolume24h": 704820696.6794976,
-    "trades24h": 2600111,
+    "lastPrice": 47251.33,
+    "bid": 47251.33,
+    "ask": 47251.34,
+    "bidQty": 9.57114,
+    "askQty": 0.20809,
+    "spread": 0.00999999999476131,
+    "change24h": -2035.96,
+    "changePercent24h": -4.131,
+    "high24h": 49657.06,
+    "low24h": 46411.19,
+    "baseVolume24h": 18616.2405,
+    "quoteVolume24h": 900462054.1668226,
+    "trades24h": 3784349,
     "coinbaseBtcUsd": {
-      "price": 47886.77,
-      "bid": 47887.47,
-      "ask": 47887.48,
-      "time": "2027-01-01T21:26:46.681825011Z"
+      "price": 47186.18,
+      "bid": 47184.22,
+      "ask": 47184.23,
+      "time": "2027-01-02T02:05:17.906910149Z"
     },
     "candleLastTimes": {
-      "5m": "2027-01-01T21:20:00.000Z",
-      "15m": "2027-01-01T21:00:00.000Z",
-      "1h": "2027-01-01T20:00:00.000Z"
+      "5m": "2027-01-02T02:00:00.000Z",
+      "15m": "2027-01-02T01:45:00.000Z",
+      "1h": "2027-01-02T01:00:00.000Z"
     }
   },
-  "signalBarTime": "2027-01-01T21:20:00.000Z",
+  "signalBarTime": "2027-01-02T02:00:00.000Z",
   "candleCounts": {
     "M5": 300,
     "M15": 300,
@@ -51,12 +51,12 @@
     "status": "PASSED",
     "blockers": [],
     "metrics": {
-      "snapshotAgeMs": 504,
-      "spread": 0.010000000002037268,
-      "spreadPct": 0.000020855400958717084,
-      "bookDeviationPct": 0.000010427700471771392,
-      "venueDeviationPct": 0.13022112355970478,
-      "coinbaseAgeMs": 2108,
+      "snapshotAgeMs": 274,
+      "spread": 0.00999999999476131,
+      "spreadPct": 0.000021163425441699333,
+      "bookDeviationPct": 0.000010581712720849667,
+      "venueDeviationPct": 0.13787971682490513,
+      "coinbaseAgeMs": 1511,
       "maxAgeMs": 30000,
       "maxBookDeviationPct": 0.2,
       "maxSpreadPct": 0.05,
@@ -68,29 +68,29 @@
   "combinedSignal": "HOLD",
   "confirmation": "NO TRADE",
   "scores": {
-    "bullish": 2,
-    "bearish": 9
+    "bullish": 4,
+    "bearish": 4
   },
   "reasons": [],
   "bullishEvidence": [
-    "H1 EMA50/EMA200 trend"
+    "M15 MACD direction",
+    "M5 EMA20 trigger",
+    "M5 RSI entry filter",
+    "M5 MACD confirmation"
   ],
   "bearishEvidence": [
     "M15 EMA20/EMA50 alignment",
     "M15 RSI momentum",
-    "M15 MACD direction",
-    "M15 market-structure BOS",
-    "M5 EMA20 trigger",
-    "M5 MACD confirmation",
     "M5 Volume Profile POC position",
     "H1 TTM Squeeze momentum direction"
   ],
   "blockers": [
-    "Combined confirmation threshold not reached"
+    "H1 EMA50/EMA200 trend is not aligned",
+    "No fresh M15 breakout or structure break"
   ],
   "agentMixture": {
     "schemaVersion": 2,
-    "generatedAt": "2027-01-01T21:26:48.790Z",
+    "generatedAt": "2027-01-02T02:05:19.418Z",
     "market": "BTCUSD",
     "mode": "PAPER_RESEARCH_ONLY",
     "source": "Existing deterministic strategy and timeframe analyses",
@@ -130,10 +130,10 @@
       "entryTiming": {
         "name": "entry_timeframe_context",
         "sampleSize": 1,
-        "buy": 0,
-        "sell": 1,
+        "buy": 1,
+        "sell": 0,
         "hold": 0,
-        "direction": "SELL",
+        "direction": "BUY",
         "evidence": {
           "members": [
             "M5"
@@ -143,11 +143,13 @@
       }
     },
     "mixture": {
-      "status": "INSUFFICIENT_LAYER_ALIGNMENT",
+      "status": "CONFLICT",
       "researchDirection": null,
       "correlatedStrategyPanels": 3,
       "directionalLayerCount": 2,
-      "conflicts": []
+      "conflicts": [
+        "M5 entry timing conflicts with higher-timeframe direction"
+      ]
     },
     "independentContext": {
       "freshness": {
@@ -159,12 +161,12 @@
         "status": "PASSED",
         "blockers": [],
         "metrics": {
-          "snapshotAgeMs": 504,
-          "spread": 0.010000000002037268,
-          "spreadPct": 0.000020855400958717084,
-          "bookDeviationPct": 0.000010427700471771392,
-          "venueDeviationPct": 0.13022112355970478,
-          "coinbaseAgeMs": 2108,
+          "snapshotAgeMs": 274,
+          "spread": 0.00999999999476131,
+          "spreadPct": 0.000021163425441699333,
+          "bookDeviationPct": 0.000010581712720849667,
+          "venueDeviationPct": 0.13787971682490513,
+          "coinbaseAgeMs": 1511,
           "maxAgeMs": 30000,
           "maxBookDeviationPct": 0.2,
           "maxSpreadPct": 0.05,
@@ -180,7 +182,9 @@
       "Three-layer confluence is descriptive, not a probability, profitability estimate, or trade approval.",
       "Only the combined signal and independent execution/risk gates can determine paper-trade approval."
     ],
-    "blockers": [],
+    "blockers": [
+      "M5 entry timing conflicts with higher-timeframe direction"
+    ],
     "safety": {
       "signalWeight": 0,
       "canChangeCandidate": false,
@@ -191,22 +195,22 @@
   },
   "marketContext": {
     "M5": {
-      "close": 47778.21,
-      "ema20": 48680.9319174497,
-      "ema50": 48914.54289314059,
-      "ema200": 49169.320475616165,
-      "rsi14": 14.24001499361465,
-      "macd": -243.30066270731186,
-      "macdSignal": -128.00937573670282,
-      "atr14": 179.94000000000025,
+      "close": 47241.63,
+      "ema20": 47116.1026384117,
+      "ema50": 47360.09552339179,
+      "ema200": 48368.36984639448,
+      "rsi14": 55.1332508188951,
+      "macd": -2.852715636494395,
+      "macdSignal": -59.96769019231964,
+      "atr14": 106.95357142857029,
       "volumeProfile": {
-        "poc": 49281.862916666665,
-        "valueAreaHigh": 49566.39833333333,
-        "valueAreaLow": 49078.62333333333
+        "poc": 49183.70395833333,
+        "valueAreaHigh": 49657.06,
+        "valueAreaLow": 47628.39125
       },
       "structure": {
-        "swingHigh": 48976.19,
-        "swingLow": 48893.77,
+        "swingHigh": 47300,
+        "swingLow": 46411.19,
         "bos": "NONE",
         "bosLevel": null,
         "bosBarsAgo": null,
@@ -215,39 +219,39 @@
         "liquiditySweepBarsAgo": null,
         "sweepConfirmed": false,
         "sweepConfirmationBarsAgo": null,
-        "previousDayHigh": 49728.99,
-        "previousDayLow": 49165,
+        "previousDayHigh": 49657.06,
+        "previousDayLow": 47021.51,
         "sweep": "NONE"
       },
       "squeeze": {
         "state": "SQUEEZE_RELEASED",
-        "momentum": -336.75521428571653,
-        "previousMomentum": -221.45650000000302,
+        "momentum": 373.6129999999994,
+        "previousMomentum": 376.425857142859,
         "releasedNow": false,
-        "direction": "BEARISH_STRENGTHENING"
+        "direction": "BULLISH_WEAKENING"
       },
       "smartMoney": {
         "swing": {
           "direction": "BEARISH",
           "type": "BOS",
-          "level": 48611,
-          "barsAgo": 3
+          "level": 47021.51,
+          "barsAgo": 22
         },
         "internal": {
-          "direction": "BEARISH",
-          "type": "BOS",
-          "level": 48611,
-          "barsAgo": 3
+          "direction": "BULLISH",
+          "type": "CHoCH",
+          "level": 47068.46,
+          "barsAgo": 7
         },
         "swingHigh": 49169.66,
-        "swingLow": 48950.01,
+        "swingLow": 46411.19,
         "orderBlocks": [
           {
             "direction": "BULLISH",
             "high": 49538.67,
             "low": 49494.69,
             "midpoint": 49516.68,
-            "barsAgo": 127,
+            "barsAgo": 183,
             "displacement": 103.06000000000495,
             "touched": true,
             "mitigated": true,
@@ -256,115 +260,115 @@
           },
           {
             "direction": "BEARISH",
-            "high": 48869.92,
-            "low": 48722.88,
-            "midpoint": 48796.399999999994,
-            "barsAgo": 5,
-            "displacement": 333.1399999999994,
-            "touched": false,
+            "high": 47426.94,
+            "low": 47256.63,
+            "midpoint": 47341.785,
+            "barsAgo": 27,
+            "displacement": 329.82999999999447,
+            "touched": true,
             "mitigated": false,
             "invalidated": false,
-            "status": "FRESH"
+            "status": "TOUCHED"
           }
         ],
         "fairValueGaps": [
           {
-            "direction": "BEARISH",
-            "top": 48335.7,
-            "bottom": 48137.35,
-            "barsAgo": 0,
+            "direction": "BULLISH",
+            "top": 47082.29,
+            "bottom": 46993.1,
+            "barsAgo": 6,
             "touched": false,
             "filled": false
           },
           {
-            "direction": "BEARISH",
-            "top": 48764.51,
-            "bottom": 48500,
-            "barsAgo": 2,
-            "touched": false,
-            "filled": false
-          },
-          {
-            "direction": "BEARISH",
-            "top": 48912.02,
-            "bottom": 48869.92,
-            "barsAgo": 5,
-            "touched": false,
-            "filled": false
-          },
-          {
-            "direction": "BEARISH",
-            "top": 49000,
-            "bottom": 48978.84,
+            "direction": "BULLISH",
+            "top": 46918.82,
+            "bottom": 46860.65,
             "barsAgo": 11,
+            "touched": true,
+            "filled": false
+          },
+          {
+            "direction": "BULLISH",
+            "top": 46772.32,
+            "bottom": 46700,
+            "barsAgo": 14,
             "touched": false,
             "filled": false
           },
           {
             "direction": "BEARISH",
-            "top": 49100.14,
-            "bottom": 49071.45,
-            "barsAgo": 13,
+            "top": 47381,
+            "bottom": 47300,
+            "barsAgo": 23,
+            "touched": true,
+            "filled": false
+          },
+          {
+            "direction": "BEARISH",
+            "top": 47902.58,
+            "bottom": 47877.6,
+            "barsAgo": 42,
             "touched": false,
             "filled": false
           }
         ],
-        "equalHigh": 49460.72,
+        "equalHigh": null,
         "equalLow": null,
-        "rangeHigh": 49392.3,
-        "rangeLow": 47777.89,
-        "equilibrium": 48585.095,
-        "zone": "DISCOUNT"
+        "rangeHigh": 47980,
+        "rangeLow": 46411.19,
+        "equilibrium": 47195.595,
+        "zone": "PREMIUM"
       }
     },
     "M15": {
-      "close": 48436.28,
-      "ema20": 49017.133208456704,
-      "ema50": 49173.8994534574,
-      "ema200": 49298.15861752515,
-      "rsi14": 24.596450424985306,
-      "macd": -125.3765498672874,
-      "macdSignal": -79.76371398205717,
-      "atr14": 148.17714285714308,
+      "close": 47195.93,
+      "ema20": 47454.30219458361,
+      "ema50": 48152.345619381995,
+      "ema200": 49000.050248788226,
+      "rsi14": 37.672377933242174,
+      "macd": -431.5365000554011,
+      "macdSignal": -479.93971350183034,
+      "atr14": 344.70571428571355,
       "volumeProfile": {
-        "poc": 49282.01395833334,
-        "valueAreaHigh": 50362.18666666667,
-        "valueAreaLow": 47869.48041666667
+        "poc": 49161.41916666667,
+        "valueAreaHigh": 50371.52,
+        "valueAreaLow": 47071.245
       },
       "structure": {
         "swingHigh": 49169.66,
-        "swingLow": 48950.01,
-        "bos": "BEARISH",
-        "bosLevel": 48950.01,
-        "bosBarsAgo": 3,
+        "swingLow": 46411.19,
+        "bos": "NONE",
+        "bosLevel": null,
+        "bosBarsAgo": null,
         "liquiditySweep": "NONE",
         "liquiditySweepLevel": null,
         "liquiditySweepBarsAgo": null,
         "sweepConfirmed": false,
         "sweepConfirmationBarsAgo": null,
-        "previousDayHigh": 51691.63,
-        "previousDayLow": 48874.01,
+        "previousDayHigh": 49657.06,
+        "previousDayLow": 47021.51,
         "sweep": "NONE"
       },
       "squeeze": {
         "state": "SQUEEZE_RELEASED",
-        "momentum": -124.94378571428753,
-        "previousMomentum": -115.94939285714023,
+        "momentum": -733.4085714285694,
+        "previousMomentum": -895.5485357142828,
         "releasedNow": false,
-        "direction": "BEARISH_STRENGTHENING"
+        "direction": "BEARISH_WEAKENING"
       },
       "smartMoney": {
         "swing": {
           "direction": "BEARISH",
           "type": "BOS",
-          "level": 48611,
-          "barsAgo": 0
+          "level": 47703.3,
+          "barsAgo": 17
         },
         "internal": {
           "direction": "BEARISH",
           "type": "BOS",
-          "level": 48611,
-          "barsAgo": 0
+          "level": 47473.68,
+          "barsAgo": 11
         },
         "swingHigh": 49399.07,
         "swingLow": 48611,
@@ -374,7 +378,7 @@
             "high": 49082.68,
             "low": 48690.13,
             "midpoint": 48886.405,
-            "barsAgo": 189,
+            "barsAgo": 208,
             "displacement": 673.3199999999997,
             "touched": true,
             "mitigated": true,
@@ -386,8 +390,8 @@
             "high": 48975.9,
             "low": 48894.8,
             "midpoint": 48935.350000000006,
-            "barsAgo": 2,
-            "displacement": 458.5200000000041,
+            "barsAgo": 21,
+            "displacement": 1222.9700000000012,
             "touched": false,
             "mitigated": false,
             "invalidated": false,
@@ -396,104 +400,104 @@
         ],
         "fairValueGaps": [
           {
-            "direction": "BEARISH",
-            "top": 48894.8,
-            "bottom": 48862.52,
-            "barsAgo": 0,
+            "direction": "BULLISH",
+            "top": 47082.29,
+            "bottom": 47068.46,
+            "barsAgo": 1,
+            "touched": false,
+            "filled": false
+          },
+          {
+            "direction": "BULLISH",
+            "top": 46827.94,
+            "bottom": 46818.17,
+            "barsAgo": 3,
             "touched": false,
             "filled": false
           },
           {
             "direction": "BEARISH",
-            "top": 49054.74,
-            "bottom": 48975.9,
-            "barsAgo": 2,
-            "touched": true,
-            "filled": false
-          },
-          {
-            "direction": "BEARISH",
-            "top": 49237.6,
-            "bottom": 49208.25,
+            "top": 47748.32,
+            "bottom": 47662.58,
             "barsAgo": 12,
             "touched": false,
             "filled": false
           },
           {
             "direction": "BEARISH",
-            "top": 49400,
-            "bottom": 49221.01,
-            "barsAgo": 26,
-            "touched": true,
+            "top": 48335.7,
+            "bottom": 48119.55,
+            "barsAgo": 17,
+            "touched": false,
             "filled": false
           },
           {
             "direction": "BEARISH",
-            "top": 49526.5,
-            "bottom": 49422.96,
-            "barsAgo": 27,
+            "top": 48698.54,
+            "bottom": 48480.83,
+            "barsAgo": 18,
             "touched": false,
             "filled": false
           }
         ],
         "equalHigh": null,
-        "equalLow": null,
-        "rangeHigh": 49657.06,
-        "rangeLow": 48335.7,
-        "equilibrium": 48996.38,
+        "equalLow": 49090.33,
+        "rangeHigh": 49600,
+        "rangeLow": 46411.19,
+        "equilibrium": 48005.595,
         "zone": "DISCOUNT"
       }
     },
     "H1": {
-      "close": 48862.52,
-      "ema20": 49274.38599281926,
-      "ema50": 49401.50534511688,
-      "ema200": 48739.85071072406,
-      "rsi14": 38.29200133280819,
-      "macd": -167.56691678122297,
-      "macdSignal": -143.33151625095104,
-      "atr14": 282.3328571428579,
+      "close": 47195.93,
+      "ema20": 48507.54947781994,
+      "ema50": 49029.669168630186,
+      "ema200": 48677.410278885545,
+      "rsi14": 26.836992604108616,
+      "macd": -585.4698680673828,
+      "macdSignal": -363.29458766635173,
+      "atr14": 527.2628571428567,
       "volumeProfile": {
         "poc": 49434.245624999996,
-        "valueAreaHigh": 51390.645416666666,
-        "valueAreaLow": 47477.84583333333
+        "valueAreaHigh": 50487.691666666666,
+        "valueAreaLow": 46875.87666666666
       },
       "structure": {
         "swingHigh": 49657.06,
         "swingLow": 48611,
-        "bos": "NONE",
-        "bosLevel": null,
-        "bosBarsAgo": null,
+        "bos": "BEARISH",
+        "bosLevel": 48611,
+        "bosBarsAgo": 4,
         "liquiditySweep": "NONE",
         "liquiditySweepLevel": null,
         "liquiditySweepBarsAgo": null,
         "sweepConfirmed": false,
         "sweepConfirmationBarsAgo": null,
-        "previousDayHigh": 51691.63,
-        "previousDayLow": 48874.01,
+        "previousDayHigh": 49657.06,
+        "previousDayLow": 47021.51,
         "sweep": "NONE"
       },
       "squeeze": {
         "state": "SQUEEZE_RELEASED",
-        "momentum": -69.71485714285727,
-        "previousMomentum": -3.512607142851337,
-        "releasedNow": true,
+        "momentum": -829.4189999999995,
+        "previousMomentum": -590.3108214285719,
+        "releasedNow": false,
         "direction": "BEARISH_STRENGTHENING"
       },
       "smartMoney": {
         "swing": {
           "direction": "BEARISH",
-          "type": "CHoCH",
-          "level": 48874.01,
-          "barsAgo": 0
+          "type": "BOS",
+          "level": 47676.34,
+          "barsAgo": 3
         },
         "internal": {
           "direction": "BEARISH",
           "type": "BOS",
-          "level": 48874.01,
-          "barsAgo": 0
+          "level": 46833.9,
+          "barsAgo": 1
         },
-        "swingHigh": 51691.63,
+        "swingHigh": 49657.06,
         "swingLow": 48874.01,
         "orderBlocks": [
           {
@@ -501,20 +505,20 @@
             "high": 48480,
             "low": 48270.04,
             "midpoint": 48375.020000000004,
-            "barsAgo": 48,
+            "barsAgo": 53,
             "displacement": 2557.8600000000006,
-            "touched": false,
-            "mitigated": false,
-            "invalidated": false,
-            "status": "FRESH"
+            "touched": true,
+            "mitigated": true,
+            "invalidated": true,
+            "status": "INVALIDATED"
           },
           {
             "direction": "BEARISH",
-            "high": 49399.07,
-            "low": 49131.46,
-            "midpoint": 49265.265,
-            "barsAgo": 3,
-            "displacement": 268.9400000000023,
+            "high": 49169.66,
+            "low": 48950.01,
+            "midpoint": 49059.83500000001,
+            "barsAgo": 6,
+            "displacement": 1368.4900000000052,
             "touched": false,
             "mitigated": false,
             "invalidated": false,
@@ -524,9 +528,25 @@
         "fairValueGaps": [
           {
             "direction": "BEARISH",
+            "top": 48698.54,
+            "bottom": 47980,
+            "barsAgo": 3,
+            "touched": false,
+            "filled": false
+          },
+          {
+            "direction": "BEARISH",
+            "top": 48950.01,
+            "bottom": 48862.52,
+            "barsAgo": 4,
+            "touched": false,
+            "filled": false
+          },
+          {
+            "direction": "BEARISH",
             "top": 50456.25,
             "bottom": 49783.06,
-            "barsAgo": 28,
+            "barsAgo": 33,
             "touched": false,
             "filled": false
           },
@@ -534,24 +554,16 @@
             "direction": "BEARISH",
             "top": 50821.27,
             "bottom": 50813.84,
-            "barsAgo": 29,
+            "barsAgo": 34,
             "touched": false,
-            "filled": false
-          },
-          {
-            "direction": "BULLISH",
-            "top": 48805.05,
-            "bottom": 48480,
-            "barsAgo": 46,
-            "touched": true,
             "filled": false
           }
         ],
         "equalHigh": null,
         "equalLow": 47689.82,
         "rangeHigh": 51691.63,
-        "rangeLow": 48205.54,
-        "equilibrium": 49948.585,
+        "rangeLow": 46411.19,
+        "equilibrium": 49051.41,
         "zone": "DISCOUNT"
       }
     }
